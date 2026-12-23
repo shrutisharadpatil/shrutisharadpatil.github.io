@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shruti Patil’s academic homepage.">
+  <meta name="color-scheme" content="light dark">
+  <title>Shruti Patil</title>
+  <script>
+    const themeKey = 'shruti-homepage-theme';
+    const themes = ['system', 'light', 'dark'];
+    let theme = 'system';
+
+    try {
+      const savedTheme = localStorage.getItem(themeKey);
+      if (themes.includes(savedTheme)) theme = savedTheme;
+    } catch {
+      // The page can still change appearance when storage is unavailable.
+    }
+
+    document.documentElement.dataset.theme = theme;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const sectionLinks = document.querySelectorAll('.site-nav a');
+
+      function updateNavigation() {
+        const section = window.location.hash === '#art-works' ? '#art-works' : '#about';
+        for (const link of sectionLinks) {
+          if (link.hash === section) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }
+
+      updateNavigation();
+      window.addEventListener('hashchange', updateNavigation);
+
+      const button = document.getElementById('theme');
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const isDark = () => theme === 'dark' || (theme === 'system' && systemTheme.matches);
+
+      function updateButton() {
+        const dark = isDark();
+        button.setAttribute('aria-pressed', String(dark));
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+
+      updateButton();
+      button.hidden = false;
+      systemTheme.addEventListener('change', updateButton);
+
+      button.addEventListener('click', () => {
+        theme = isDark() ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        updateButton();
+        try {
+          localStorage.setItem(themeKey, theme);
+        } catch {
+          // Keep the choice active for the current page.
+        }
+      });
+    });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: light-dark(#fff, #0e0f12);
+      --text: light-dark(#24272b, #eceef0);
+      --muted: light-dark(#555e69, #b9c1ca);
+      --link: light-dark(#23578a, #a8ccf5);
+      --hover: light-dark(#eaf1f8, #1d212a);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: Canvas;
+      background: var(--surface);
+      color: CanvasText;
+      color: var(--text);
+      font: 1.0625rem/1.7 system-ui, sans-serif;
+    }
+
+    .page {
+      width: min(calc(100% - 48px), 760px);
+      margin: clamp(12px, 2.5vh, 24px) auto 64px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+    }
+
+    .site-nav a {
+      padding-block: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+      text-underline-offset: 5px;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current] {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .theme:not([hidden]) {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .theme:hover {
+      background: var(--hover);
+    }
+
+    .theme svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme[aria-pressed="true"] .moon,
+    .theme[aria-pressed="false"] .sun {
+      display: none;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px;
+      align-items: start;
+      gap: 32px;
+    }
+
+    h1 {
+      margin: 0 0 23px;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    #art-works:not(:target),
+    main:has(#art-works:target) #about {
+      display: none;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .profile {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+    }
+
+    .portrait {
+      --portrait-size: 150px;
+      display: block;
+      width: var(--portrait-size);
+      height: var(--portrait-size);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 2px;
+    }
+
+    .contact-links a {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+      color: LinkText;
+      color: var(--link);
+    }
+
+    .contact-links a:hover {
+      background: var(--hover);
+    }
+
+    .contact-links svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    :focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 560px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .profile {
+        grid-row: 1;
+        justify-self: start;
+      }
+
+      .portrait {
+        --portrait-size: 112px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page" id="top">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#about" id="about-link" aria-current="location">About me</a>
+        <a href="#art-works" id="art-works-link">Art works</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.8 15.1A9 9 0 0 1 8.9 3.2a9 9 0 1 0 11.9 11.9Z" />
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <div>
+        <h1>Shruti Patil</h1>
+        <section id="about" aria-labelledby="about-link">
+          <p>Welcome to my homepage!</p>
+          <p>I’m a predoctoral researcher at IIT Bombay Trust Lab at the Department of Computer Science and Engineering.
+            I’m broadly interested in computational complexity theory and quantum computing.</p>
+          <p>I completed my bachelor’s and master’s degrees in computer science at Chennai Mathematical Institute (CMI).
+          </p>
+          <p>Feel free to reach out for any math-related discussions!</p>
+        </section>
+        <section id="art-works" aria-labelledby="art-works-link">
+          <p>I am also a mandala artist.</p>
+        </section>
+      </div>
+      <aside class="profile" aria-label="Portrait and contact information">
+        <img class="portrait" src="shruti.jpg" width="150" height="150" alt="Shruti Patil">
+        <nav class="contact-links" aria-label="Contact and profiles">
+          <a href="mailto:shrutip@cse.iitb.ac.in" aria-label="IIT Bombay email: shrutip@cse.iitb.ac.in"
+            title="shrutip@cse.iitb.ac.in">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2Zm0 1h12a1 1 0 0 1 1 1v.217l-7 4.2-7-4.2V4a1 1 0 0 1 1-1ZM1 5.383l4.708 2.825L1 11.105V5.383Zm5.637 3.383L8 9.583l1.363-.817L14.806 12.1A1 1 0 0 1 14 13H2a1 1 0 0 1-.806-.9l5.443-3.334ZM15 11.105l-4.708-2.897L15 5.383v5.722Z" />
+            </svg>
+          </a>
+          <a href="mailto:Shrutipatil.acad@gmail.com" aria-label="Gmail: Shrutipatil.acad@gmail.com"
+            title="Shrutipatil.acad@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 19V6.5L12 14l10-7.5V19h-4V12l-6 4.5L6 12v7Z" />
+              <path d="M2 5.3V5l2-1 8 6 8-6 2 1v.3l-10 7.5Z" />
+            </svg>
+          </a>
+          <a href="https://github.com/shrutisharadpatil" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/shrupatil/" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zM3.743 5.182c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248s-1.359.54-1.359 1.248c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+            </svg>
+          </a>
+        </nav>
+      </aside>
+    </main>
+  </div>
+</body>
+
+</html>
