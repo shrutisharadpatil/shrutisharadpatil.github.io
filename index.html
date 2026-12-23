@@ -25,7 +25,7 @@
       const sectionLinks = document.querySelectorAll('.site-nav a');
 
       function updateNavigation() {
-        const section = window.location.hash === '#art-works' ? '#art-works' : '#about';
+        const section = window.location.hash === '#misc' ? '#misc' : '#about';
         for (const link of sectionLinks) {
           if (link.hash === section) {
             link.setAttribute('aria-current', 'location');
@@ -175,8 +175,8 @@
       line-height: 1.2;
     }
 
-    #art-works:not(:target),
-    main:has(#art-works:target) #about {
+    #misc:not(:target),
+    main:has(#misc:target) #about {
       display: none;
     }
 
@@ -252,7 +252,7 @@
     <header class="site-header">
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about" id="about-link" aria-current="location">About me</a>
-        <a href="#art-works" id="art-works-link">Misc</a>
+        <a href="#misc" id="misc-link">Misc</a>
       </nav>
       <button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
@@ -277,7 +277,7 @@
           </p>
           <p>Feel free to reach out for any math or art related discussions :) </p>
         </section>
-        <section id="art-works" aria-labelledby="art-works-link">
+        <section id="misc" aria-labelledby="misc-link">
           <p>Outside academics, I enjoy making mandala art, reading books, and watching murder mysteries. </p>
           <p></p>
         </section>
