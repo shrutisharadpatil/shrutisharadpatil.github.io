@@ -292,6 +292,48 @@
         gap: 10px;
       }
     }
+
+    .art-gallery img {
+      cursor: zoom-in;
+    }
+    
+    /* Lightbox */
+    .art-lightbox {
+      position: fixed;
+      width: min(90vw, 850px);
+      max-width: none;
+      max-height: 90vh;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      overflow: visible;
+    }
+    
+    .art-lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.85);
+    }
+    
+    .art-lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 85vh;
+      margin: auto;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+    
+    .art-lightbox button {
+      position: absolute;
+      top: -38px;
+      right: 0;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      line-height: 1;
+    }
   </style>
 </head>
 
@@ -330,14 +372,19 @@
           <p>Feel free to reach out for a chat about math or art :) </p>
         </section>
         <section id="misc" aria-labelledby="misc-link">
-          <p>Outside academics, I enjoy making mandala art and watching movies. 
-             I’m always happy to exchange book and movie recommendations! </p>
+          <p>Outside academics, I enjoy reading books and watching movies. 
+             I make Mandala art. Here are some of my artworks - </p>
            <div class="art-gallery">
             <img src="images/1.jpg" alt="Mandala artwork">
             <img src="images/2.jpg" alt="Mandala artwork">
             <img src="images/4.jpg" alt="Mandala artwork">
             <img src="images/7.jpg" alt="Mandala artwork">
           </div>
+
+          <dialog class="art-lightbox" id="art-lightbox">
+            <button type="button" id="close-lightbox" aria-label="Close">&times;</button>
+            <img id="lightbox-image" src="" alt="">
+          </dialog>
         </section>
       </div>
       <aside class="profile" aria-label="Portrait and contact information">
@@ -376,6 +423,28 @@
       © 2026 Shruti Patil
     </footer>
   </div>
+  <script>
+    const lightbox = document.getElementById('art-lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const closeButton = document.getElementById('close-lightbox');
+  
+    document.querySelectorAll('.art-gallery img').forEach(image => {
+      image.addEventListener('click', () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.showModal();
+      });
+  
+      image.addEventListener('contextmenu', event => event.preventDefault());
+      image.setAttribute('draggable', 'false');
+    });
+  
+    closeButton.addEventListener('click', () => lightbox.close());
+  
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  </script>
 </body>
 
 </html>
